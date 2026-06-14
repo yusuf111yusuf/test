@@ -1,0 +1,56 @@
+class PetAI {
+  constructor(name) {
+    this.name = name;
+    this.hunger = 50;     // 0 = full, 100 = starving
+    this.energy = 70;     // 0 = exhausted, 100 = hyper
+    this.happiness = 60;  // 0 = sad, 100 = joyful
+    this.state = "idle";
+  }
+
+  update() {
+    // Natural decay
+    this.hunger += 0.3;
+    this.energy -= 0.2;
+    this.happiness -= 0.1;
+
+    // Decide behavior
+    if (this.hunger > 80) this.state = "hungry";
+    else if (this.energy < 30) this.state = "sleepy";
+    else if (this.happiness < 40) this.state = "sad";
+    else this.state = "playful";
+  }
+
+  interact(action) {
+    switch(action) {
+      case "feed":
+        this.hunger -= 40;
+        this.happiness += 10;
+        break;
+
+      case "play":
+        this.energy -= 20;
+        this.happiness += 25;
+        break;
+
+      case "sleep":
+        this.energy += 40;
+        this.hunger += 10;
+        break;
+    }
+  }
+
+  getMood() {
+    if (this.state === "hungry") return `${this.name} looks hungry.`;
+    if (this.state === "sleepy") return `${this.name} is getting sleepy.`;
+    if (this.state === "sad") return `${this.name} seems sad.`;
+    return `${this.name} wants to play.`;
+  }
+}
+
+// Example usage:
+const pet = new PetAI("Mochi");
+
+setInterval(() => {
+  pet.update();
+  console.log(pet.getMood());
+}, 1000);
